@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build locally or publish the version in gradle.properties to GitLab
+        required: true
+        type: choice
+        default: verify
+        options:
+          - verify
+          - release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maven-registry-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build multiplatform publications on macOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install Android SDK
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK path is missing}}"
+          sdkmanager=$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager -print -quit)
+          test -x "$sdkmanager"
+          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-37.0" "build-tools;37.0.0"
+      - name: Verify Maven publications locally
+        if: inputs.mode == 'verify'
+        run: >-
+          ./gradlew --no-daemon --no-configuration-cache
+          -PsignAllPublications=false -Dmaven.repo.local="$RUNNER_TEMP/maven-verification"
+          publishToMavenLocal
+      - name: Publish signed packages to GitLab
+        if: inputs.mode == 'release'
+        env:
+          ORG_GRADLE_PROJECT_gitLabMavenProjectId: ${{ vars.GITLAB_MAVEN_PROJECT_ID }}
+          ORG_GRADLE_PROJECT_gitLabMavenToken: ${{ secrets.GITLAB_MAVEN_TOKEN }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          : "${ORG_GRADLE_PROJECT_gitLabMavenProjectId:?Set the GITLAB_MAVEN_PROJECT_ID variable}"
+          : "${ORG_GRADLE_PROJECT_gitLabMavenToken:?Set the GITLAB_MAVEN_TOKEN secret}"
+          : "${ORG_GRADLE_PROJECT_signingInMemoryKey:?Set the SIGNING_KEY secret}"
+          test -s LICENSE
+          ./gradlew --no-daemon --no-configuration-cache publishAllPublicationsToGitLabRepository

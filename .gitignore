@@ -1,0 +1,26 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated local files and release secrets
+.kotlin/
+.DS_Store
+gradle/publish.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.gpg
+*.pgp
+*.asc
+*.pem
+*.key
+xcuserdata/
+*.xcuserstate

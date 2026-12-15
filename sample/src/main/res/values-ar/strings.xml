@@ -1,0 +1,30 @@
+<resources>
+    <string name="sample_choose_pdf">اختر ملف PDF</string>
+    <string name="sample_remote_url">رابط ملف PDF عن بُعد (HTTPS)</string>
+    <string name="sample_load_remote_pdf">حمّل ملف PDF عن بُعد</string>
+    <string name="sample_download_progress">جارٍ تنزيل %1$d كيلوبايت%2$s</string>
+    <string name="sample_download_progress_total">جارٍ تنزيل %1$d من %2$d كيلوبايت%3$s</string>
+    <string name="sample_resuming_suffix"> (استئناف)</string>
+    <string name="sample_checking_cache">جارٍ التحقق من ملف PDF المخزّن مؤقتًا</string>
+    <string name="sample_remote_ready">ملف PDF البعيد جاهز (%1$d كيلوبايت%2$s)</string>
+    <string name="sample_cache_suffix">، من ذاكرة التخزين المؤقت</string>
+    <string name="sample_remote_failed">تعذر تنزيل ملف PDF البعيد</string>
+    <string name="sample_choose_local_pdf">اختر ملف PDF محليًا لتجربة واجهة المكتبة العامة.</string>
+    <string name="sample_password_not_accepted">لم تُقبل كلمة المرور</string>
+    <string name="sample_password_required">يتطلب ملف PDF كلمة مرور</string>
+    <string name="sample_password">كلمة المرور</string>
+    <string name="sample_open_protected_pdf">افتح ملف PDF المحمي</string>
+    <string name="sample_page_indicator">الصفحة %1$d من %2$d</string>
+    <string name="sample_compact_page_indicator">%1$d / %2$d</string>
+    <string name="sample_previous_page">الصفحة السابقة</string>
+    <string name="sample_next_page">الصفحة التالية</string>
+    <string name="sample_benchmark_zoom">تكبير الاختبار: %1$s</string>
+    <string name="sample_benchmark_zoomed">تم التكبير في الاختبار: %1$b</string>
+    <string name="sample_hide_thumbnails">إخفاء المصغرات</string>
+    <string name="sample_show_thumbnails">إظهار المصغرات</string>
+    <string name="sample_hide_outline">إخفاء الفهرس</string>
+    <string name="sample_show_outline">إظهار الفهرس</string>
+    <string name="sample_external_link_requested">طُلب فتح رابط خارجي: %1$s</string>
+    <string name="sample_pdf_selection">تحديد من ملف PDF</string>
+    <string name="sample_copy_selection">نسخ التحديد</string>
+</resources>

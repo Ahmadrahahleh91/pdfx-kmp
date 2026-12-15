@@ -1,0 +1,30 @@
+<resources>
+    <string name="sample_choose_pdf">Choose a PDF</string>
+    <string name="sample_remote_url">Remote PDF URL (HTTPS)</string>
+    <string name="sample_load_remote_pdf">Load remote PDF</string>
+    <string name="sample_download_progress">Downloading %1$d KiB%2$s</string>
+    <string name="sample_download_progress_total">Downloading %1$d / %2$d KiB%3$s</string>
+    <string name="sample_resuming_suffix"> (resuming)</string>
+    <string name="sample_checking_cache">Checking cached remote PDF</string>
+    <string name="sample_remote_ready">Remote PDF ready (%1$d KiB%2$s)</string>
+    <string name="sample_cache_suffix">, cache</string>
+    <string name="sample_remote_failed">Remote PDF download failed</string>
+    <string name="sample_choose_local_pdf">Choose a local PDF to try the public library API.</string>
+    <string name="sample_password_not_accepted">Password was not accepted</string>
+    <string name="sample_password_required">This PDF requires a password</string>
+    <string name="sample_password">Password</string>
+    <string name="sample_open_protected_pdf">Open protected PDF</string>
+    <string name="sample_page_indicator">Page %1$d / %2$d</string>
+    <string name="sample_compact_page_indicator">%1$d / %2$d</string>
+    <string name="sample_previous_page">Previous page</string>
+    <string name="sample_next_page">Next page</string>
+    <string name="sample_benchmark_zoom">Benchmark zoom: %1$s</string>
+    <string name="sample_benchmark_zoomed">Benchmark zoomed: %1$b</string>
+    <string name="sample_hide_thumbnails">Hide thumbnails</string>
+    <string name="sample_show_thumbnails">Show thumbnails</string>
+    <string name="sample_hide_outline">Hide outline</string>
+    <string name="sample_show_outline">Show outline</string>
+    <string name="sample_external_link_requested">External link requested: %1$s</string>
+    <string name="sample_pdf_selection">PDF selection</string>
+    <string name="sample_copy_selection">Copy selection</string>
+</resources>
