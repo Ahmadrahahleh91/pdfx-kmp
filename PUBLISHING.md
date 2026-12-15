@@ -23,3 +23,12 @@ Run **Actions → Release → Run workflow**. Choose `verify` to exercise the pu
 For a signed local release, inject the Gradle properties `gitLabMavenProjectId`, `gitLabMavenToken`, `signingInMemoryKey` and `signingInMemoryKeyPassword` using Gradle project environment variables. Run `./gradlew --no-configuration-cache publishAllPublicationsToGitLabRepository`.
 
 Verify the POM and Gradle module metadata via the public GitLab Maven endpoint after publishing. The release includes source JARs.
+
+
+## Publish to Maven Central
+
+Set `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` to a Central Portal user token in GitHub Actions secrets. The existing `SIGNING_KEY` and `SIGNING_PASSWORD` are used for both registries.
+
+Run the Release workflow with `central-stage` to upload a signed deployment for review, or `central-release` for automatic publication. The `release` mode continues to publish to GitLab. Each published Central version is immutable.
+
+After publishing, check that the same version is available on Google's Maven Central mirror. Klibs.io discovers multiplatform artifacts from that mirror and the public GitHub repository.

@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Build locally or publish the version in gradle.properties to GitLab
+        description: Verify or publish the version in gradle.properties
         required: true
         type: choice
         default: verify
         options:
           - verify
           - release
+          - central-stage
+          - central-release
 
 permissions:
   contents: read
@@ -56,3 +58,26 @@ jobs:
           : "${ORG_GRADLE_PROJECT_signingInMemoryKey:?Set the SIGNING_KEY secret}"
           test -s LICENSE
           ./gradlew --no-daemon --no-configuration-cache publishAllPublicationsToGitLabRepository
+
+      - name: Publish signed packages to Maven Central
+        if: inputs.mode == 'central-stage' || inputs.mode == 'central-release'
+        env:
+          MODE: ${{ inputs.mode }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+        run: |
+          : "${ORG_GRADLE_PROJECT_mavenCentralUsername:?Set the CENTRAL_USERNAME secret}"
+          : "${ORG_GRADLE_PROJECT_mavenCentralPassword:?Set the CENTRAL_PASSWORD secret}"
+          : "${ORG_GRADLE_PROJECT_signingInMemoryKey:?Set the SIGNING_KEY secret}"
+          if [[ -z "$ORG_GRADLE_PROJECT_signingInMemoryKeyId" ]]; then
+            unset ORG_GRADLE_PROJECT_signingInMemoryKeyId
+          fi
+          test -s LICENSE
+          case "$MODE" in
+            central-stage) task=publishToMavenCentral ;;
+            central-release) task=publishAndReleaseToMavenCentral ;;
+          esac
+          ./gradlew --no-daemon --no-configuration-cache "$task"
